@@ -180,37 +180,49 @@
 
   // ---- corenet: a prioritised "core" network over a fuller graph ----
   function Corenet() {
-    // a fuller candidate street grid with the prioritised "core" network on top
-    const cols = [40, 96, 152, 208, 264], rows = [50, 96, 142];
-    const full = [];
-    rows.forEach((y) => { for (let i = 0; i < cols.length - 1; i++) full.push([cols[i], y, cols[i + 1], y]); });
-    cols.forEach((x) => { for (let j = 0; j < rows.length - 1; j++) full.push([x, rows[j], x, rows[j + 1]]); });
-    const core = ["M40,96 L96,96 L96,50 L208,50 L208,142 L264,142", "M152,50 L152,96"];
-    const coreNodes = [[40, 96], [96, 96], [96, 50], [152, 50], [208, 50], [264, 142], [208, 142], [152, 96]];
+    const zh = window.useLang() === "zh";
+    const points = [[0,12],[24,0],[56,4],[88,0],[112,17],
+                    [5,43],[28,31],[57,38],[87,30],[112,48],
+                    [0,72],[28,83],[56,66],[88,78],[112,77],
+                    [24,105],[57,103],[87,108]];
+    const full = [[0,1],[1,2],[2,3],[3,4],[0,5],[1,6],[2,7],[3,8],[4,9],
+                  [5,6],[6,7],[7,8],[8,9],[5,10],[6,11],[7,12],[8,13],[9,14],
+                  [10,11],[11,12],[12,13],[13,14],[11,15],[12,16],[13,17],
+                  [15,16],[16,17],[1,7],[6,12],[8,14],[2,8],[5,11]];
+    const core = [[0,5],[5,6],[6,7],[7,8],[8,9],[6,11],[11,12],[12,16],[12,13],[13,14],[2,7]];
+    const coreNodes = [...new Set(core.flat())];
+    const fragmented = [[0,1],[7,8],[13,14],[11,15]];
+    const strokePath = ([a,b]) => `M${points[a][0]},${points[a][1]} L${points[b][0]},${points[b][1]}`;
+    const labelStyle = { font: "600 9px var(--font-mono)" };
     return wrap(
-      <svg viewBox={VB} width="100%" style={{ display: "block" }}>
+      <svg viewBox={VB} width="100%" role="img"
+        aria-label={zh ? "从候选路网与规划需求中筛选优先路段，构建连通的核心自行车路网" : "Prioritise links within a candidate street network to build a connected core cycle network."}
+        style={{ display: "block" }}>
         <Grid /><rect width="320" height="180" fill="url(#zwm-grid)" />
-        {/* fuller candidate network (faint) */}
-        {full.map((e, i) => (
-          <line key={`f${i}`} x1={e[0]} y1={e[1]} x2={e[2]} y2={e[3]}
-            stroke="var(--ink-500)" strokeWidth="1.4" strokeLinecap="round" opacity="0.4" />
-        ))}
-        {/* prioritised core — white casing + clay + animated flow */}
-        {core.map((d, i) => (<path key={`cc${i}`} d={d} fill="none" stroke="var(--surface-card)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />))}
-        {core.map((d, i) => (<path key={`cs${i}`} d={d} fill="none" stroke="var(--clay)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />))}
-        {core.map((d, i) => (
-          <path key={`cf${i}`} d={d} fill="none" stroke="var(--clay)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"
-            strokeDasharray="4 12" className="zwm-flow" style={{ animationDelay: `${i * 0.2}s` }} />
-        ))}
-        {coreNodes.map((n, i) => (<Node key={i} x={n[0]} y={n[1]} r={4.6} sw={2.2} />))}
-        <text x="22" y="166" fill="var(--text-subtle)" style={{ font: "600 9px var(--font-mono)" }}>
-          <tspan fill="var(--ink-500)">··· full</tspan><tspan fill="var(--clay)" dx="12">— core</tspan>
-        </text>
-        <Caption x={298} anchor="end" fill="var(--text-muted)">corenet · 188×</Caption>
+        <text x="76" y="19" textAnchor="middle" fill="var(--text-body)" style={labelStyle}>{zh ? "候选路网" : "candidate network"}</text>
+        <text x="244" y="19" textAnchor="middle" fill="var(--text-body)" style={labelStyle}>{zh ? "核心自行车路网" : "core cycle network"}</text>
+        {/* Schematic candidate links; existing cycle links are fragmented. */}
+        <g transform="translate(18,35)">
+          {full.map((e,i)=><path key={i} d={strokePath(e)} fill="none" stroke="var(--ink-500)" strokeWidth="1.4" opacity=".48" strokeLinecap="round" />)}
+          {points.map(([x,y],i)=><circle key={i} cx={x} cy={y} r="2" fill="var(--surface-card)" stroke="var(--ink-500)" strokeWidth=".8" />)}
+          {fragmented.map((e,i)=><path key={i} d={strokePath(e)} fill="none" stroke="var(--sage)" strokeWidth="3.4" strokeLinecap="round" />)}
+        </g>
+        {/* Selection is based on planning inputs, not geometry simplification. */}
+        <path d="M138 85 H177 M171 80 L177 85 L171 90" fill="none" stroke="var(--clay)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="158" y="76" textAnchor="middle" fill="var(--text-muted)" style={{ font: "600 8px var(--font-mono)" }}>{zh ? "优选" : "prioritise"}</text>
+        <g transform="translate(188,35)">
+          {full.map((e,i)=><path key={i} d={strokePath(e)} fill="none" stroke="var(--ink-500)" strokeWidth="1.1" opacity=".26" strokeLinecap="round" />)}
+          {core.map((e,i)=><path key={i} d={strokePath(e)} fill="none" stroke="var(--surface-card)" strokeWidth="5.5" strokeLinecap="round" />)}
+          {core.map((e,i)=><path key={i} d={strokePath(e)} fill="none" stroke="var(--clay)" strokeWidth="3" strokeLinecap="round" />)}
+          {core.map((e,i)=><path key={i} d={strokePath(e)} fill="none" stroke="var(--surface-card)" strokeWidth="1.3" strokeLinecap="round" strokeDasharray="2 12" className="zwm-flow" style={{ animationDelay: `${i * 0.12}s` }} />)}
+          {coreNodes.map(i=><Node key={i} x={points[i][0]} y={points[i][1]} r={3.1} sw={1.5} />)}
+        </g>
+        <text x="74" y="153" textAnchor="middle" fill="var(--sage)" style={labelStyle}>{zh ? "既有零散路段" : "existing links"}</text>
+        <text x="244" y="153" textAnchor="middle" fill="var(--clay)" style={labelStyle}>{zh ? "连通的核心路网" : "connected core"}</text>
+        <Caption x={300} anchor="end">{zh ? "corenet · 路网优选" : "corenet · network prioritisation"}</Caption>
       </svg>
     );
   }
-
   // ---- parenx: braided road + roundabout  →  one clean centreline ----
   function Simplify() {
     const tangle = [
@@ -248,40 +260,55 @@
 
   // ---- EV: charging stations sited on a route + travelling EV + battery ----
   function Ev() {
-    const route = "M28,140 Q90,140 120,96 T210,72 Q260,60 296,94";
+    const zh = window.useLang() === "zh";
+    const labelStyle = { font: "600 9px var(--font-mono)" };
+    const titleStyle = { font: "700 10px var(--font-mono)" };
+    const stations = [[132,81],[162,58],[190,81],[162,108]];
     return wrap(
-      <svg viewBox={VB} width="100%" style={{ display: "block" }}>
+      <svg viewBox={VB} width="100%" role="img"
+        aria-label={zh ? "地平线欧洲三项电动汽车研究：ZEV-UP 低成本电动汽车、ePowerMove 智能充电网络规划、WibiCharge 无线充电基础设施选址" : "Three Horizon Europe projects: ZEV-UP frugal EVs, ePowerMove smart charging network planning, and WibiCharge wireless charging infrastructure siting."}
+        style={{ display: "block" }}>
         <Grid /><rect width="320" height="180" fill="url(#zwm-grid)" />
-        {/* faint branch roads (network context) */}
-        <path d="M120,96 L120,150" stroke="var(--ink-500)" strokeWidth="1.6" opacity="0.4" strokeLinecap="round" />
-        <path d="M210,72 L252,116" stroke="var(--ink-500)" strokeWidth="1.6" opacity="0.4" strokeLinecap="round" />
-        {/* the route — casing + flow */}
-        <path d={route} fill="none" stroke="var(--surface-card)" strokeWidth="6.5" strokeLinecap="round" />
-        <path d={route} fill="none" stroke="var(--flow-1)" strokeWidth="3" strokeLinecap="round" />
-        <path d={route} fill="none" stroke="var(--flow-1)" strokeWidth="3" strokeLinecap="round" strokeDasharray="5 10" className="zwm-flow" />
-        {/* charging stations sited on the network */}
-        {[[120,96],[210,72],[296,94]].map((p,i)=>(
-          <g key={i}>
-            <circle cx={p[0]} cy={p[1]} r="4" fill="none" stroke="var(--sage)" strokeWidth="2"
-              className="zwm-ring" style={{ animationDelay: `${i*0.55}s` }} />
-            <circle cx={p[0]} cy={p[1]} r="3" fill="var(--sage)" stroke="var(--surface-card)" strokeWidth="1.2" />
+        <text x="52" y="23" textAnchor="middle" fill="var(--text-body)" style={titleStyle}>ZEV-UP</text>
+        <text x="161" y="23" textAnchor="middle" fill="var(--text-body)" style={titleStyle}>ePowerMove</text>
+        <text x="267" y="23" textAnchor="middle" fill="var(--text-body)" style={titleStyle}>WibiCharge</text>
+        {/* Compact low-cost electric vehicle and battery. */}
+        <g transform="translate(15,59)" stroke="var(--clay)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 36 V24 L14 18 L24 6 Q27 2 34 2 H50 Q57 2 61 8 L70 20 L77 24 V36 Q77 40 73 40 H8 Q4 40 4 36 Z" fill="var(--surface-card)" />
+          <path d="M15 19 H67 M39 3 V19" fill="none" opacity=".65" />
+          <circle cx="21" cy="40" r="7" fill="var(--surface-card)" />
+          <circle cx="62" cy="40" r="7" fill="var(--surface-card)" />
+          <g stroke="var(--sage)" strokeWidth="1.5">
+            <rect x="28" y="25" width="25" height="11" rx="2" fill="none" />
+            <path d="M54 28 H57 V33 H54" fill="var(--sage)" />
+            {[0,1,2].map(i=><rect key={i} x={30+i*7} y="27" width="5" height="7" rx=".8" fill="var(--sage)" stroke="none" />)}
           </g>
-        ))}
-        {/* origin + travelling EV */}
-        <Node x={28} y={140} r={4.4} />
-        <circle r="5.5" fill="var(--surface-card)" stroke="var(--clay)" strokeWidth="2.4" className="zwm-ev" />
-        {/* filling battery */}
-        <g transform="translate(24,26)">
-          <rect x="0" y="0" width="46" height="20" rx="3" fill="var(--surface-card)" stroke="var(--ink-600)" strokeWidth="2" />
-          <rect x="46" y="6" width="4" height="8" rx="1" fill="var(--ink-600)" />
-          <rect x="3" y="3" width="40" height="14" rx="1.5" fill="var(--sage)" className="zwm-charge" />
         </g>
-        <text x="82" y="40" fill="var(--sage)" style={{ font: "700 10px var(--font-mono)" }} className="zwm-blink">⚡ charging</text>
-        <Caption x={298} anchor="end" fill="var(--text-muted)">ev · charge network</Caption>
+        <path d="M96 88 H113 Q123 88 132 81" fill="none" stroke="var(--sage)" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="105" cy="88" r="3" fill="var(--surface-card)" stroke="var(--sage)" strokeWidth="1.5" />
+        {/* Smart charging network with charging nodes. */}
+        <path d="M132 81 H190 M162 58 V108 M132 81 V108 H162 M190 81 V58 H162" fill="none" stroke="var(--clay)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        {stations.map(([x,y],i)=><Node key={i} x={x} y={y} r={3.7} sw={1.6} />)}
+        {[[162,58],[190,81]].map(([x,y],i)=><g key={i} transform={`translate(${x-7},${y-20})`}>
+          <path d="M7 20 Q0 10 0 7 A7 7 0 0 1 14 7 Q14 10 7 20 Z" fill="var(--surface-card)" stroke="var(--sage)" strokeWidth="1.5" />
+          <path d="M8 3 L4 9 H8 L6 14 L11 7 H7 Z" fill="var(--sage)" />
+        </g>)}
+        <path d="M190 81 Q206 81 222 96" fill="none" stroke="var(--sage)" strokeWidth="2" strokeLinecap="round" strokeDasharray="4 7" className="zwm-flow" />
+        {/* Wireless charging pad and road corridor. */}
+        <g strokeLinecap="round" strokeLinejoin="round">
+          <path d="M222 120 L243 69 M307 120 L286 69" fill="none" stroke="var(--clay)" strokeWidth="2" />
+          <path d="M237 120 L250 78 M293 120 L280 78" fill="none" stroke="var(--ink-500)" strokeWidth="1.3" strokeDasharray="5 5" />
+          <path d="M250 96 H280 L286 111 H244 Z" fill="var(--surface-card)" stroke="var(--sage)" strokeWidth="2" />
+          <path d="M267 98 L262 104 H267 L264 109 L271 102 H266 Z" fill="var(--sage)" />
+          {[0,1,2].map(i=><path key={i} d={`M${259-i*5},${88-i*8} Q265,${82-i*10} ${271+i*5},${88-i*8}`} fill="none" stroke="var(--sage)" strokeWidth="1.8" className="zwm-class" style={{ animationDelay: `${i*.3}s` }} />)}
+        </g>
+        <text x="52" y="135" textAnchor="middle" fill="var(--text-body)" style={labelStyle}>{zh ? "低成本电动汽车" : "frugal EVs"}</text>
+        <text x="161" y="135" textAnchor="middle" fill="var(--text-body)" style={labelStyle}>{zh ? "智能充电" : "smart charging"}</text>
+        <text x="267" y="135" textAnchor="middle" fill="var(--text-body)" style={labelStyle}>{zh ? "无线充电" : "wireless charging"}</text>
+        <Caption x={300} anchor="end">{zh ? "地平线欧洲 · 电动汽车研究" : "Horizon Europe · EV systems"}</Caption>
       </svg>
     );
   }
-
   // ---- Short-range EV trip suitability: three inputs → screening → eligible trips ----
   function EvScreening() {
     const lang = window.useLang();
