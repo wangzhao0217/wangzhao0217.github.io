@@ -334,21 +334,21 @@ window.SITE = {
       projects: [
         { title: { en: "Low-cost, short-range EV trip suitability", zh: "低成本、短续航电动汽车的出行适用性评估" },
           slug: "short-range-ev-trip-suitability",
-          image: null, motif: "ev",
-          meta: { en: "Journal article · Transportation Research Part A · 2026-12-01", zh: "期刊论文 · Transportation Research Part A · 2026-12-01" },
+          image: null, motif: "evScreening",
+          meta: { en: "1st-Author · Transportation Research Part A · 2026", zh: "第一作者 · Transportation Research Part A · 2026" },
           blurb: { en: "A scenario-based screening framework to assess what share of daily local car trips is potentially suitable for low-cost, short-range electric vehicles, integrating demographics, infrastructure and trip purpose.", zh: "构建综合人口特征、基础设施与出行目的的情景筛选框架，评估低成本、短续航电动汽车在日常本地汽车出行中的潜在适用比例。" },
           details: { highlights: [
             { en: "Assess potential suitability of daily local car trips for low-cost, short-range electric vehicles.", zh: "评估日常本地汽车出行采用低成本、短续航电动汽车的潜在适用性。" },
             { en: "Integrate demographics, infrastructure and trip purpose in a scenario-based screening framework.", zh: "综合人口特征、基础设施与出行目的，建立情景筛选分析框架。" },
-            { en: "Published in Transportation Research Part A: Policy and Practice on 1 December 2026.", zh: "研究成果于 2026 年 12 月 1 日发表于 Transportation Research Part A: Policy and Practice。" },
+            { en: "Published in Transportation Research Part A: Policy and Practice (2026).", zh: "研究成果于 2026 年发表于 Transportation Research Part A: Policy and Practice。" },
           ] },
           tags: [{ tone: "sage", label: { en: "Electric vehicles", zh: "电动汽车" } }, { tone: "slate", label: { en: "Travel behaviour", zh: "出行行为" } }, { tone: "clay", label: { en: "Scenario screening", zh: "情景筛选" } }],
           links: [{ label: "DOI", href: "https://doi.org/10.1016/j.tra.2026.105345", icon: "link-45deg" }],
           papers: [
             { emoji: "🚗",
               title: { en: "What share of daily local car trips is potentially suitable for low-cost, short-range electric vehicles? A scenario-based screening framework integrating demographics, infrastructure, and trip purpose", zh: "低成本、短续航电动汽车适用于多大比例的日常本地汽车出行？——综合人口特征、基础设施与出行目的的情景筛选框架" },
-              venue: { en: "Transportation Research Part A: Policy and Practice · 2026-12-01", zh: "Transportation Research Part A: Policy and Practice · 2026-12-01" },
-              year: "2026", date: "2026-12-01", doi: "10.1016/j.tra.2026.105345",
+              venue: { en: "Transportation Research Part A: Policy and Practice · 2026", zh: "Transportation Research Part A: Policy and Practice · 2026" },
+              year: "2026", date: "2026-12-01", doi: "10.1016/j.tra.2026.105345", role: "first",
               contribution: { en: "A scenario-based framework for assessing the potential suitability of daily local car trips for low-cost, short-range electric vehicles using demographics, infrastructure and trip purpose.", zh: "通过综合人口特征、基础设施与出行目的的情景筛选框架，评估低成本、短续航电动汽车在日常本地汽车出行中的潜在适用比例。" } },
           ] },
         { title: { en: "Network Planning Tool for Scotland", zh: "苏格兰国家自行车路网规划平台 (NPT)" },
@@ -442,8 +442,8 @@ window.SITE = {
           papers: [
             { emoji: "🚗",
               title: { en: "What share of daily local car trips is potentially suitable for low-cost, short-range electric vehicles? A scenario-based screening framework integrating demographics, infrastructure, and trip purpose", zh: "低成本、短续航电动汽车适用于多大比例的日常本地汽车出行？——综合人口特征、基础设施与出行目的的情景筛选框架" },
-              venue: { en: "Transportation Research Part A: Policy and Practice · 2026-12-01", zh: "Transportation Research Part A: Policy and Practice · 2026-12-01" },
-              year: "2026", date: "2026-12-01", doi: "10.1016/j.tra.2026.105345",
+              venue: { en: "Transportation Research Part A: Policy and Practice · 2026", zh: "Transportation Research Part A: Policy and Practice · 2026" },
+              year: "2026", date: "2026-12-01", doi: "10.1016/j.tra.2026.105345", role: "first",
               contribution: { en: "A scenario-based framework for assessing the potential suitability of daily local car trips for low-cost, short-range electric vehicles using demographics, infrastructure and trip purpose.", zh: "通过综合人口特征、基础设施与出行目的的情景筛选框架，评估低成本、短续航电动汽车在日常本地汽车出行中的潜在适用比例。" } },
           ] },
       ],
@@ -466,7 +466,7 @@ window.SITE = {
 
   // Academic titles/venues stay in English (papers are published in English).
   publications: [
-    { year: "2026", date: "2026-12-01", type: "Journal", role: null, authors: "", title: "What share of daily local car trips is potentially suitable for low-cost, short-range electric vehicles? A scenario-based screening framework integrating demographics, infrastructure, and trip purpose", venue: "Transportation Research Part A: Policy and Practice", doi: "10.1016/j.tra.2026.105345" },
+    { year: "2026", date: "2026-12-01", type: "Journal", role: "first", authors: "", title: "What share of daily local car trips is potentially suitable for low-cost, short-range electric vehicles? A scenario-based screening framework integrating demographics, infrastructure, and trip purpose", venue: "Transportation Research Part A: Policy and Practice", doi: "10.1016/j.tra.2026.105345" },
     { year: "2026", type: "Journal", role: "co", authors: "Wang, C., Chen, H., Watling, D., Liu, Y., Cui, D., Shang, W., Wang, Z., Havran, O., Jia, D.", title: "Energy and environmental impacts of two-seater battery electric microcars for sustainable urban mobility", venue: "Applied Energy, 426 (Part C), 128746", doi: "10.1016/j.apenergy.2026.128746" },
     { year: "2026", type: "Journal", role: "co", authors: "Zeng, L., Xin, C., Yu, X., Feng, W., Wang, Z., Hajirasouliha, I.", title: "Investigating the seismic behavior and deterioration evolution of slopes in seasonally frozen areas", venue: "Engineering Geology, 372 (Part B), 109017", doi: "10.1016/j.enggeo.2026.109017" },
     { year: "2026", type: "Journal", role: "co", authors: "Shang, W.L., Chen, H., Cui, D., Wang, Z., Watling, D., Ochieng, W.", title: "Bi-directional charging of electric vehicles for sustainable energy management with distributed solar generation", venue: "Applied Energy, 424, 128478", doi: "10.1016/j.apenergy.2026.128478" },

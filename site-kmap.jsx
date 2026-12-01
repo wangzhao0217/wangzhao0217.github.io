@@ -485,7 +485,7 @@ function KnowledgeMapSection() {
                         const roleLabel = paper.role === "first_corr"
                           ? (lang === "zh" ? "第一 & 通讯" : "1st & Corr. Author")
                           : paper.role === "first"
-                          ? (lang === "zh" ? "第一作者" : "1st Author")
+                          ? (lang === "zh" ? "第一作者" : "1st-Author")
                           : paper.role === "corr"
                           ? (lang === "zh" ? "通讯作者" : "Corr. Author")
                           : (lang === "zh" ? "合作" : "Co-Author");
@@ -513,7 +513,7 @@ function KnowledgeMapSection() {
 
                       {/* Year */}
                       <span style={{ marginLeft: "auto", fontFamily: "var(--font-mono)", fontSize: "var(--text-xs)", color: "var(--clay-600)", fontWeight: 600 }}>
-                        {paper.date || paper.year}
+                        {paper.year}
                       </span>
                     </div>
 

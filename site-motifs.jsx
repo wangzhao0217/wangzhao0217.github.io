@@ -282,6 +282,58 @@
     );
   }
 
+  // ---- Short-range EV trip suitability: three inputs → screening → eligible trips ----
+  function EvScreening() {
+    const lang = window.useLang();
+    const zh = lang === "zh";
+    const inputs = [
+      { y: 44, label: zh ? "人口特征" : "demographics", color: "var(--clay)" },
+      { y: 90, label: zh ? "基础设施" : "infrastructure", color: "var(--sage)" },
+      { y: 136, label: zh ? "出行目的" : "trip purpose", color: "var(--heather)" },
+    ];
+    const labelStyle = { font: "600 9px var(--font-mono)" };
+    return wrap(
+      <svg viewBox={VB} width="100%" role="img"
+        aria-label={zh ? "人口特征、基础设施与出行目的经情景筛选，评估潜在适用的电动汽车出行" : "Demographics, infrastructure and trip purpose feed scenario screening to identify potentially suitable EV trips."}
+        style={{ display: "block" }}>
+        <Grid /><rect width="320" height="180" fill="url(#zwm-grid)" />
+        {/* Three input factors converge into a scenario screening stage. */}
+        {inputs.map((m, i) => {
+          const path = `M110,${m.y} C132,${m.y} 128,90 151,90`;
+          return <g key={i}>
+            <path d={path} fill="none" stroke={m.color} strokeWidth="2.2" strokeLinecap="round" opacity="0.65" />
+            <path d={path} fill="none" stroke={m.color} strokeWidth="2.2" strokeLinecap="round" strokeDasharray="5 9" className="zwm-flow" style={{ animationDelay: `${i * 0.25}s` }} />
+            <rect x="12" y={m.y - 12} width="98" height="24" rx="4" fill="var(--surface-card)" stroke={m.color} strokeWidth="1.3" />
+            <circle cx="110" cy={m.y} r="3" fill="var(--surface-card)" stroke={m.color} strokeWidth="1.6" />
+            <text x="61" y={m.y + 3.2} textAnchor="middle" fill="var(--text-body)" style={labelStyle}>{m.label}</text>
+          </g>;
+        })}
+        {/* Filter / scenario screening. */}
+        <text x="175" y="42" textAnchor="middle" fill="var(--text-body)" style={labelStyle}>{zh ? "情景筛选" : "scenario"}</text>
+        {!zh && <text x="175" y="53" textAnchor="middle" fill="var(--text-body)" style={labelStyle}>screening</text>}
+        <path d="M175 59 V68" stroke="var(--text-subtle)" strokeWidth="1" />
+        <path d="M150 68 L201 82 L201 98 L150 112 Z" fill="var(--surface-card)" stroke="var(--clay)" strokeWidth="2" strokeLinejoin="round" />
+        <path d="M163 79 H188 L178 91 V101 L173 98 V91 Z" fill="none" stroke="var(--clay)" strokeWidth="1.8" strokeLinejoin="round" />
+        <Node x={150} y={90} r={3.3} sw={1.5} />
+        <Node x={201} y={90} r={3.3} sw={1.5} />
+        {/* Selected trip routes and EV icon (conceptual, not quantitative). */}
+        <path d="M205 90 C223 90 223 126 240 126 S260 98 274 98 S289 113 304 113" fill="none" stroke="var(--surface-card)" strokeWidth="5.5" strokeLinecap="round" />
+        <path d="M205 90 C223 90 223 126 240 126 S260 98 274 98 S289 113 304 113" fill="none" stroke="var(--sage)" strokeWidth="2.6" strokeLinecap="round" />
+        <path d="M205 90 C223 90 223 126 240 126 S260 98 274 98 S289 113 304 113" fill="none" stroke="var(--sage)" strokeWidth="2.6" strokeDasharray="4 10" className="zwm-flow" />
+        {[[240,126],[274,98],[304,113]].map(([x,y],i) => <circle key={i} cx={x} cy={y} r="3.6" fill="var(--surface-card)" stroke="var(--sage)" strokeWidth="1.8" />)}
+        <g transform="translate(246,59)" stroke="var(--clay)" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
+          <path d="M1 17 V12 L7 9 L13 2 H28 L34 9 L39 12 V17 Q39 19 36 19 H4 Q1 19 1 17 Z" fill="var(--surface-card)" />
+          <circle cx="10" cy="19" r="3.4" fill="var(--surface-card)" />
+          <circle cx="30" cy="19" r="3.4" fill="var(--surface-card)" />
+          <path d="M21 5 L17 11 H22 L18 16" fill="none" stroke="var(--sage)" />
+        </g>
+        <text x="268" y="29" textAnchor="middle" fill="var(--sage)" style={labelStyle}>{zh ? "潜在适用" : "potentially"}</text>
+        <text x="268" y="40" textAnchor="middle" fill="var(--sage)" style={labelStyle}>{zh ? "电动汽车出行" : "suitable EV trips"}</text>
+        <Caption x={300} anchor="end" fill="var(--text-muted)">{zh ? "电动汽车 · 出行情景筛选" : "ev · trip screening"}</Caption>
+      </svg>
+    );
+  }
+
   // ---- Unpaved-road multimodal AI: satellite + sensor + VLM → ML core → classes ----
   function Multimodal() {
     const mods = [
@@ -532,7 +584,7 @@
 
   const MOTIFS = {
     fea: Fea, crack: Crack, align: Align, corenet: Corenet, simplify: Simplify,
-    ev: Ev, multimodal: Multimodal, floodgis: FloodGis, nptmap: NptMap, desire: Desire,
+    ev: Ev, evScreening: EvScreening, multimodal: Multimodal, floodgis: FloodGis, nptmap: NptMap, desire: Desire,
     match: Match, seismic: Seismic,
   };
 
