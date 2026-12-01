@@ -118,11 +118,11 @@ function Publications() {
             : (lang === "zh" ? "合作作者" : "Co-Author");
 
           const typeLabel = p.type === "Conference" ? t(S.ui.pubs.conference) : t(S.ui.pubs.journal);
-          const badgeLabel = p.best ? `${t(S.ui.pubs.best)} · ${roleLabel}` : `${typeLabel} · ${roleLabel}`;
+          const badgeLabel = p.best ? `${t(S.ui.pubs.best)} · ${roleLabel}` : p.role ? `${typeLabel} · ${roleLabel}` : typeLabel;
           const authorsFormatted = isPrimary ? p.authors.replace("Wang, Z", "Wang, Z.*") : p.authors;
 
           return (
-            <PublicationItem key={i} year={p.year} authors={authorsFormatted} title={p.title} venue={p.venue}
+            <PublicationItem key={i} year={p.date || p.year} authors={authorsFormatted} title={p.title} venue={p.venue}
               badge={{ tone: p.best ? "clay" : (isPrimary ? "clay" : "slate"), label: badgeLabel }}
               links={links} />
           );

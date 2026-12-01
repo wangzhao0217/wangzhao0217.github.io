@@ -70,6 +70,7 @@ function KnowledgeMapSection() {
       bgSoft: "rgba(2, 132, 199, 0.12)",
       cx: 440, cy: 155, r: 98,
       paperDois: [
+        "10.1016/j.tra.2026.105345", // Short-range EV trip suitability
         "10.1016/j.apenergy.2026.128746", // Two-seater electric microcars
         "10.1016/j.apenergy.2026.128478", // Bi-directional charging
         "10.1109/TITS.2026.3652333",       // EV refueling review
@@ -177,9 +178,9 @@ function KnowledgeMapSection() {
   };
 
   const generateBibtex = (p) => {
-    const firstAuthor = p.authors.split(",")[0].trim().toLowerCase();
+    const firstAuthor = p.authors.split(",")[0].trim().toLowerCase() || "unknown";
     const citeKey = `${firstAuthor}${p.year}${p.title.split(" ")[0].toLowerCase()}`;
-    return `@article{${citeKey},\n  author    = {${p.authors}},\n  title     = {${p.title}},\n  journal   = {${p.venue}},\n  year      = {${p.year}}${p.doi ? `,\n  doi       = {${p.doi}}` : ""}\n}`;
+    return `@article{${citeKey},${p.authors ? `\n  author    = {${p.authors}},` : ""}\n  title     = {${p.title}},\n  journal   = {${p.venue}},\n  year      = {${p.year}}${p.doi ? `,\n  doi       = {${p.doi}}` : ""}\n}`;
   };
 
   const copyToClipboard = (text) => {
@@ -479,6 +480,7 @@ function KnowledgeMapSection() {
 
                       {/* Authorship Badge */}
                       {(() => {
+                        if (!paper.role) return null;
                         const isPrimary = paper.role === "first" || paper.role === "corr" || paper.role === "first_corr";
                         const roleLabel = paper.role === "first_corr"
                           ? (lang === "zh" ? "第一 & 通讯" : "1st & Corr. Author")
@@ -511,7 +513,7 @@ function KnowledgeMapSection() {
 
                       {/* Year */}
                       <span style={{ marginLeft: "auto", fontFamily: "var(--font-mono)", fontSize: "var(--text-xs)", color: "var(--clay-600)", fontWeight: 600 }}>
-                        {paper.year}
+                        {paper.date || paper.year}
                       </span>
                     </div>
 

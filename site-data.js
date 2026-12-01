@@ -36,7 +36,7 @@ window.SITE = {
       talksIntro:    { en: "How satellite imagery and machine learning can map road conditions where survey data doesn't exist.", zh: "如何用卫星影像与机器学习，在缺乏实地调查的地区评估路况。" },
       pubsEyebrow:   "grep -ri 'paper' ./publications",
       pubsTitle:     { en: "Publications", zh: "论文发表" },
-      pubsIntro:     { en: "24 peer-reviewed journal papers and 5 selected conference papers. Full citations on ResearchGate.", zh: "24 篇同行评审期刊论文及 5 篇代表性会议论文，完整引用见 ResearchGate。" },
+      pubsIntro:     { en: "25 peer-reviewed journal papers and 5 selected conference papers. Full citations on ResearchGate.", zh: "25 篇同行评审期刊论文及 5 篇代表性会议论文，完整引用见 ResearchGate。" },
       rsNotesLabel:  { en: "Research notes", zh: "研究笔记" },
       eduTitle:      { en: "Education", zh: "教育背景" },
       rolesLabel:    { en: "Roles", zh: "职位" },
@@ -73,7 +73,7 @@ window.SITE = {
   },
 
   stats: [
-    { value: "24",   label: { en: "Journal articles",     zh: "期刊论文" },   sublabel: { en: "peer-reviewed",     zh: "同行评审" } },
+    { value: "25",   label: { en: "Journal articles",     zh: "期刊论文" },   sublabel: { en: "peer-reviewed",     zh: "同行评审" } },
     { value: "6",    label: { en: "Open-source packages", zh: "开源软件包" }, sublabel: { en: "R · Python", zh: "R · Python" } },
     { value: "5",    label: { en: "Conference papers",    zh: "会议论文" },   sublabel: { en: "incl. Best Paper",  zh: "含最佳论文奖" } },
     { value: "10yr", label: { en: "Research & practice",  zh: "科研与实践" }, sublabel: { en: "UK · EU",           zh: "英国 · 欧盟" } },
@@ -330,7 +330,7 @@ window.SITE = {
       roles: [
         { en: "Research Fellow — Institute for Transport Studies (Horizon Europe)", zh: "研究员 — 交通研究所（欧盟 Horizon Europe 项目）" },
       ],
-      blurb: { en: "National transport-network modelling and high-performance open-source GIS.", zh: "国家级交通网络建模与高性能开源 GIS。" },
+      blurb: { en: "National transport-network modelling, high-performance open-source GIS and sustainable electric mobility.", zh: "国家级交通网络建模、高性能开源 GIS 与可持续电动出行。" },
       projects: [
         { title: { en: "Network Planning Tool for Scotland", zh: "苏格兰国家自行车路网规划平台 (NPT)" },
           image: null, motif: "nptmap",
@@ -415,10 +415,18 @@ window.SITE = {
           details: { highlights: [
             { en: "Leads Leeds' work across three EU Horizon Europe electric-vehicle projects.", zh: "牵头利兹大学在三个欧盟 Horizon Europe 电动车项目中的工作。" },
             { en: "Feasibility & life-cycle assessment for frugal EVs (ZEV-UP).", zh: "低成本电动车的可行性与全生命周期评估（ZEV-UP）。" },
+            { en: "Scenario-based screening of daily local car trips for low-cost, short-range EV suitability, integrating demographics, infrastructure and trip purpose.", zh: "结合人口特征、基础设施与出行目的，采用情景筛选框架评估日常本地汽车出行对低成本、短续航电动汽车的适用性。" },
             { en: "Smart-charging network planning (ePowerMove) and wireless-charging siting (WibiCharge).", zh: "智能充电网络规划（ePowerMove）与无线充电选址（WibiCharge）。" },
           ] },
-          tags: [{ tone: "sage", label: { en: "EV", zh: "电动车" } }, { tone: "slate", label: { en: "Optimisation", zh: "优化" } }],
-          links: [] },
+          tags: [{ tone: "sage", label: { en: "EV", zh: "电动车" } }, { tone: "slate", label: { en: "Optimisation", zh: "优化" } }, { tone: "clay", label: { en: "Scenario screening", zh: "情景筛选" } }],
+          links: [{ label: "DOI", href: "https://doi.org/10.1016/j.tra.2026.105345", icon: "link-45deg" }],
+          papers: [
+            { emoji: "🚗",
+              title: { en: "What share of daily local car trips is potentially suitable for low-cost, short-range electric vehicles? A scenario-based screening framework integrating demographics, infrastructure, and trip purpose", zh: "有多少日常本地汽车出行适合低成本、短续航电动汽车？融合人口特征、基础设施与出行目的的情景筛选框架" },
+              venue: { en: "Transportation Research Part A: Policy and Practice · 2026-12-01", zh: "Transportation Research Part A: Policy and Practice · 2026-12-01" },
+              year: "2026", date: "2026-12-01", doi: "10.1016/j.tra.2026.105345",
+              contribution: { en: "A scenario-based framework for assessing the potential suitability of daily local car trips for low-cost, short-range electric vehicles using demographics, infrastructure and trip purpose.", zh: "通过融合人口特征、基础设施与出行目的的情景筛选框架，评估日常本地汽车出行采用低成本、短续航电动汽车的潜在适用性。" } },
+          ] },
       ],
     },
   ],
@@ -439,6 +447,7 @@ window.SITE = {
 
   // Academic titles/venues stay in English (papers are published in English).
   publications: [
+    { year: "2026", date: "2026-12-01", type: "Journal", role: null, authors: "", title: "What share of daily local car trips is potentially suitable for low-cost, short-range electric vehicles? A scenario-based screening framework integrating demographics, infrastructure, and trip purpose", venue: "Transportation Research Part A: Policy and Practice", doi: "10.1016/j.tra.2026.105345" },
     { year: "2026", type: "Journal", role: "co", authors: "Wang, C., Chen, H., Watling, D., Liu, Y., Cui, D., Shang, W., Wang, Z., Havran, O., Jia, D.", title: "Energy and environmental impacts of two-seater battery electric microcars for sustainable urban mobility", venue: "Applied Energy, 426 (Part C), 128746", doi: "10.1016/j.apenergy.2026.128746" },
     { year: "2026", type: "Journal", role: "co", authors: "Zeng, L., Xin, C., Yu, X., Feng, W., Wang, Z., Hajirasouliha, I.", title: "Investigating the seismic behavior and deterioration evolution of slopes in seasonally frozen areas", venue: "Engineering Geology, 372 (Part B), 109017", doi: "10.1016/j.enggeo.2026.109017" },
     { year: "2026", type: "Journal", role: "co", authors: "Shang, W.L., Chen, H., Cui, D., Wang, Z., Watling, D., Ochieng, W.", title: "Bi-directional charging of electric vehicles for sustainable energy management with distributed solar generation", venue: "Applied Energy, 424, 128478", doi: "10.1016/j.apenergy.2026.128478" },
