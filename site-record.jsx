@@ -14,10 +14,10 @@ function About() {
     { en: "Remote sensing", zh: "遥感" },
     { en: "R · Python · Rust", zh: "R · Python · Rust" },
   ];
-  const calloutTitle = { en: "How I work", zh: "我的工作方式" };
+  const calloutTitle = { en: "How I work", zh: "研究方法与原则" };
   const calloutBody = {
     en: "Reproducible by default — every figure and tool regenerates from open data and version-controlled pipelines, so the work stays auditable and reusable.",
-    zh: "以可复现为默认：每一张图、每一个工具都能从开放数据与版本受控的流程中自动重建，确保成果可追溯、可复用。",
+    zh: "以科研可复现性为基本原则，基于开放数据与版本控制流程自动生成图表和软件工具，确保研究成果可追溯、可复现、可复用。",
   };
 
   return (
